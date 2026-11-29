@@ -284,7 +284,8 @@ function Loader(url, callback, callback_error, callback_fdd, callback_basic, par
                     readData(blob, callback_fdd, 0);
                 } 
                 else if (url.toLowerCase().endsWith("com")) {
-                    buildFddAndLaunch([{'filename': blob.name, 'blob': blob}]);
+                    var filename = blob.name || decodeURIComponent(url.slice(url.lastIndexOf("/") + 1));
+                    buildFddAndLaunch([{'filename': filename, 'blob': blob}]);
                 }
                 else if (url.toLowerCase().endsWith("cas")) {
                     readData(blob, callbackBasicWrapper, -1);
